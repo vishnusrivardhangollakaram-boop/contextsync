@@ -2,7 +2,7 @@
 
 **Integrating contextual targeting into an existing ad server**
 
-[Read the seven-slide case](ContextSync.pdf) · [Open the working prototype](https://contextsync.streamlit.app/) · [Run the code](../README.md)
+**[Read the full documentation on one page](ContextSync.md)** · [Seven-slide case](ContextSync.pdf) · [Open the working prototype](https://contextsync.streamlit.app/) · [Run the code](../README.md)
 
 A high bid helps only after an ad qualifies. ContextSync checks the publisher’s approved page revision, topic, intent and suitability. It passes eligible campaigns into the existing auction and checks again before display. Time-sensitive creatives also require independent confirmation of their claims.
 
