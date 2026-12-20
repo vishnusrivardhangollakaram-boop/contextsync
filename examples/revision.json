@@ -1,0 +1,83 @@
+{
+  "request": {
+    "publisher": "dayline",
+    "story": "preview",
+    "slot": "summary-1",
+    "revision": "r1"
+  },
+  "policy": "contextsync-2",
+  "floor_cpm_inr": 0,
+  "initial": {
+    "topic": "Mobile",
+    "winner": {
+      "creative": "Mobile",
+      "cpm": 165,
+      "reason": "ELIGIBLE"
+    },
+    "event_gate": "TOPIC_ONLY"
+  },
+  "change": "Article replaced",
+  "render": {
+    "revision": "r1b",
+    "topic": "Cooking",
+    "intent": "How-to",
+    "basis": "Text only",
+    "section": null,
+    "strength": "Strong",
+    "topic_scores": {
+      "Mobile": 0,
+      "Cooking": 12,
+      "Travel": 0,
+      "Fitness": 0,
+      "Cricket": 0
+    },
+    "risks": [],
+    "approved": true,
+    "editorial_hold": false,
+    "event_gate": "TOPIC_ONLY",
+    "bids": [
+      {
+        "brand": "Pocket Glass",
+        "creative": "Mobile",
+        "cpm": 165,
+        "reason": "WRONG_TOPIC"
+      },
+      {
+        "brand": "Hearth",
+        "creative": "Kitchen",
+        "cpm": 140,
+        "reason": "ELIGIBLE"
+      },
+      {
+        "brand": "Lakehouse",
+        "creative": "Travel",
+        "cpm": 155,
+        "reason": "WRONG_TOPIC"
+      },
+      {
+        "brand": "Stride",
+        "creative": "Fitness",
+        "cpm": 125,
+        "reason": "WRONG_TOPIC"
+      },
+      {
+        "brand": "Boundary",
+        "creative": "Cricket",
+        "cpm": 105,
+        "reason": "WRONG_TOPIC"
+      },
+      {
+        "brand": "Paper Club",
+        "creative": "Stationery",
+        "cpm": 90,
+        "reason": "ELIGIBLE"
+      }
+    ],
+    "winner": {
+      "creative": "Kitchen",
+      "cpm": 140,
+      "reason": "ELIGIBLE"
+    },
+    "paid_renders": 1
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "request": {
+    "publisher": "dayline",
+    "story": "preview",
+    "slot": "summary-1",
+    "revision": "r1"
+  },
+  "policy": "contextsync-2",
+  "floor_cpm_inr": 0,
+  "initial": {
+    "topic": "Cricket",
+    "winner": {
+      "creative": "Century",
+      "cpm": 180,
+      "reason": "ELIGIBLE"
+    },
+    "event_gate": "MATCH"
+  },
+  "change": "Scorer withdraws",
+  "render": {
+    "revision": "r1",
+    "topic": "Cricket",
+    "intent": "News",
+    "basis": "Text only",
+    "section": null,
+    "strength": "Strong",
+    "topic_scores": {
+      "Mobile": 0,
+      "Cooking": 0,
+      "Travel": 0,
+      "Fitness": 0,
+      "Cricket": 8
+    },
+    "risks": [],
+    "approved": true,
+    "editorial_hold": false,
+    "event_gate": "REVOKED",
+    "bids": [
+      {
+        "brand": "Pocket Glass",
+        "creative": "Mobile",
+        "cpm": 165,
+        "reason": "WRONG_TOPIC"
+      },
+      {
+        "brand": "Hearth",
+        "creative": "Kitchen",
+        "cpm": 140,
+        "reason": "WRONG_TOPIC"
+      },
+      {
+        "brand": "Lakehouse",
+        "creative": "Travel",
+        "cpm": 155,
+        "reason": "WRONG_TOPIC"
+      },
+      {
+        "brand": "Stride",
+        "creative": "Fitness",
+        "cpm": 125,
+        "reason": "WRONG_TOPIC"
+      },
+      {
+        "brand": "Boundary",
+        "creative": "Cricket",
+        "cpm": 105,
+        "reason": "ELIGIBLE"
+      },
+      {
+        "brand": "Paper Club",
+        "creative": "Stationery",
+        "cpm": 90,
+        "reason": "ELIGIBLE"
+      }
+    ],
+    "winner": {
+      "creative": "Cricket",
+      "cpm": 105,
+      "reason": "ELIGIBLE"
+    },
+    "paid_renders": 1
+  }
+}

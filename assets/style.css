@@ -77,3 +77,45 @@
 .cs .audit tr.chosen{background:#e1f4ea!important;color:#00664f!important;font-weight:650!important}
 @media(max-width:910px){.cs .articlead::after,.cs .articlead::before{opacity:.36}.cs .articlead b{max-width:85%;position:relative}}
 
+
+/* The inline reader preview and decision record share the width on desktop. */
+.cs .pressbar{border-bottom:1px solid var(--line);padding:8px 18px;background:#fafcfb}
+.cs .pressbar span{font:700 1.42rem/1.2 Georgia,serif;letter-spacing:-.036em}
+.cs .pressbar small,.cs .reportline span{font-size:.85rem;color:#516776}
+.cs .story{display:flex;align-items:center;gap:18px;padding:0 0 17px}
+.cs .story>div:last-child{min-width:0;overflow-wrap:anywhere}
+.cs .press-img{background-size:202% 202%;flex:0 0 115px;width:115px;height:115px;border-radius:9px}
+.cs .creative,.cs .Advertiser{background:#0e5862;min-height:110px;overflow-wrap:anywhere}
+.cs .creative b{font-size:clamp(1.2rem,2.3vw,1.72rem);max-width:94%;line-height:1.14}
+.cs .reportline{color:#00634d;margin:14px 0 0;font-size:1.02rem;flex-wrap:wrap}
+.cs .explain{margin-top:2px}
+.cs .explain .between{flex-wrap:wrap;font-size:.97rem}
+.cs .fine,.cs .flag{font-size:.88rem;line-height:1.45;margin-top:4px}
+.cs .flag{color:#963713;font-weight:bold}
+.cs .trace>div{border-bottom:1px solid var(--line);padding:11px 0;font-size:.95rem;display:flex;gap:10px}
+.cs .trace strong{color:#00654c;min-width:102px}
+.cs .audit td,.cs .audit th{font-size:.94rem;padding:9px 12px}
+.cs .audit tr:last-child{background:white;color:var(--ink);font-weight:400}
+.cs .audit tr.chosen{background:#e1f4ea!important}
+.cs .audit td:first-child{max-width:220px;overflow-wrap:anywhere;white-space:normal}
+.cs .press-img+div .article{font-size:1.35rem}
+.cs .nav{border-radius:10px}
+.stApp .stTabs [data-baseweb=tab-list]{gap:1.55rem}
+.stApp .stTabs [data-baseweb=tab]{height:2.4rem}
+.stApp .stTabs [data-baseweb=tab-panel]{padding-top:.8rem}
+.stApp [data-testid=stCaptionContainer] p {color:#42586b}
+.stMainBlockContainer{max-width:1260px;padding-top:3.65rem}
+@media(max-width:720px){
+ .cs .story{gap:12px;align-items:flex-start}
+ .cs .press-img{flex-basis:72px;height:72px}
+ .cs .story .article{font-size:1.16rem!important}
+ .cs .story .copy{font-size:.94rem}
+ .cs .site-links{flex-wrap:wrap;gap:9px}
+ .cs .nav{gap:8px}.cs .result .big{font-size:2.4rem}
+ .cs .between{flex-wrap:wrap;gap:8px}
+ .cs .audit td,.cs .audit th{font-size:.85rem;padding:8px}
+ .cs .audit td:first-child{max-width:120px}
+ .stApp .stTabs [data-baseweb=tab-list]{gap:1rem}
+ .stApp .stTabs [data-baseweb=tab] p{font-size:.91rem}
+}
+

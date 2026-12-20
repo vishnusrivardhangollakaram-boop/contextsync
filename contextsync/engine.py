@@ -22,6 +22,9 @@ class Choice(StrEnum):
     HOUSE = "House"
     MOBILE = "Mobile"
     KITCHEN = "Kitchen"
+    TRAVEL = "Travel"
+    FITNESS = "Fitness"
+    CUSTOM = "Advertiser"
 
 
 @dataclass(frozen=True)
@@ -169,7 +172,7 @@ def evaluate(
     if not isinstance(rule, Rule):
         raise TypeError("Unknown rule")
     hard = safety_block(p, ctx.final_hold)
-    topic = "" if p.topic == "cricket" else "WRONG_TOPIC"
+    topic = "" if p.topic.strip().casefold() == "cricket" else "WRONG_TOPIC"
     match = "" if p.match == ad.match else "WRONG_MATCH"
     page_ok = ad.accepts(p.disclosed)
     fresh = 0 <= ctx.heartbeat_s <= ad.max_heartbeat_s

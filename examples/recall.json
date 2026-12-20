@@ -1,0 +1,86 @@
+{
+  "request": {
+    "publisher": "dayline",
+    "story": "preview",
+    "slot": "summary-1",
+    "revision": "r1"
+  },
+  "policy": "contextsync-2",
+  "floor_cpm_inr": 0,
+  "initial": {
+    "topic": "Mobile",
+    "winner": {
+      "creative": "House",
+      "cpm": 0,
+      "reason": "EDITORIAL_HOLD"
+    },
+    "event_gate": "TOPIC_ONLY"
+  },
+  "change": "Skipped • no initial bid",
+  "render": {
+    "revision": "r1",
+    "topic": "Mobile",
+    "intent": "News",
+    "basis": "Text only",
+    "section": null,
+    "strength": "Strong",
+    "topic_scores": {
+      "Mobile": 9,
+      "Cooking": 0,
+      "Travel": 0,
+      "Fitness": 0,
+      "Cricket": 0
+    },
+    "risks": [
+      "Recall",
+      "Emergency"
+    ],
+    "approved": true,
+    "editorial_hold": true,
+    "event_gate": "TOPIC_ONLY",
+    "bids": [
+      {
+        "brand": "Pocket Glass",
+        "creative": "Mobile",
+        "cpm": 165,
+        "reason": "EDITORIAL_HOLD"
+      },
+      {
+        "brand": "Hearth",
+        "creative": "Kitchen",
+        "cpm": 140,
+        "reason": "EDITORIAL_HOLD"
+      },
+      {
+        "brand": "Lakehouse",
+        "creative": "Travel",
+        "cpm": 155,
+        "reason": "EDITORIAL_HOLD"
+      },
+      {
+        "brand": "Stride",
+        "creative": "Fitness",
+        "cpm": 125,
+        "reason": "EDITORIAL_HOLD"
+      },
+      {
+        "brand": "Boundary",
+        "creative": "Cricket",
+        "cpm": 105,
+        "reason": "EDITORIAL_HOLD"
+      },
+      {
+        "brand": "Paper Club",
+        "creative": "Stationery",
+        "cpm": 90,
+        "reason": "EDITORIAL_HOLD"
+      }
+    ],
+    "winner": {
+      "creative": "House",
+      "cpm": 0,
+      "reason": "EDITORIAL_HOLD"
+    },
+    "paid_renders": 0
+  }
+}
