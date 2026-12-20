@@ -4,7 +4,7 @@ from dataclasses import replace
 from decimal import Decimal
 from itertools import product
 
-from contextsync.economics import Mix
+from contextsync.economics import Inventory, Mix
 from contextsync.engine import Campaign, Choice, Ledger, Rule, Update, evaluate, trace
 from contextsync.replay import FIRST, SECOND, context, replay, sandbox, summary
 
@@ -145,3 +145,21 @@ class EconomicsTest(unittest.TestCase):
             Mix(-10)
         with self.assertRaises(ValueError):
             Campaign(0)
+
+
+class InventoryTest(unittest.TestCase):
+    def test_one_moment_and_bundle(self):
+        one = Inventory()
+        self.assertAlmostEqual(float(one.wins), 6 + 2 / 3)
+        self.assertAlmostEqual(float(one.expected_change(Mix())), -1.8)
+        self.assertAlmostEqual(float(Inventory(windows=5).expected_change(Mix())), 0.2)
+
+    def test_normalize_bursts_and_cap(self):
+        self.assertEqual(Inventory(windows=45, traffic_factor=Decimal(3)).inside, 750)
+        self.assertEqual(Inventory(windows=0).wins, 0)
+        with self.assertRaises(ValueError):
+            Inventory(windows=91)
+
+    def test_cannot_sell_unavailable_slots(self):
+        x = Inventory(windows=90, alignment_pct=100, paid_win_pct=100)
+        self.assertEqual(x.expected_change(Mix()), Mix(980).change)

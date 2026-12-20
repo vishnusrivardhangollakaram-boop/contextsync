@@ -8,7 +8,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from contextsync.economics import Mix
+from contextsync.economics import Inventory, Mix
 from contextsync.engine import Campaign, Rule, evaluate, trace
 from contextsync.replay import EDITIONS, MOMENTS, context, replay, sandbox, summary
 from contextsync.views import WHY, audit_table, reader_html
@@ -55,7 +55,7 @@ def file_csv(rows):
 def campaign_controls():
     with st.expander("Campaign settings", expanded=False):
         st.caption(
-            "The replay, policy comparison and request builder share these settings. Economics has a separate traffic model."
+            "The replay, policy comparison and request builder share these settings. Inventory and Economics have independent assumptions."
         )
         a, b, c = st.columns(3)
         price = a.slider("Century CPM (₹)", 60, 300, 180, 5, key="bid")
@@ -178,7 +178,7 @@ def comparison(ad):
 def builder(ad):
     heading("Ad operations / Request builder", "Test an unusual combination")
     st.write(
-        "Choose the evidence independently. This tests the proposed ContextSync rule with the settings above."
+        "Choose the evidence independently. This tests the proposed ContextSync rule with the campaign settings below."
     )
     left, right = st.columns(2, gap="large")
     with left:
@@ -246,6 +246,60 @@ def builder(ad):
         st.json(trace(ctx, ad, Rule.BOTH), expanded=False)
 
 
+def inventory():
+    heading(
+        "Planning estimate / No ad refresh", "Can the match supply enough impressions?"
+    )
+    st.write(
+        "Plan a 180-minute live blog with 1,000 requests. One sponsor can buy several distinct milestones. Each moment needs its own approved claim and an independent trigger."
+    )
+    x, y, z = st.columns(3)
+    windows = x.slider("Non-overlapping moments", 0, 10, 1, key="window_count")
+    length = y.slider("Seconds per moment", 30, 240, 120, 30, key="seconds")
+    factor = z.slider(
+        "Traffic inside each window (×)", 0.5, 8.0, 1.0, 0.5, key="factor"
+    )
+    x, y = st.columns(2)
+    match = x.slider(
+        "Pages aligned with a fresh feed (%)", 0, 100, 80, 5, key="alignment"
+    )
+    paid = y.slider("Aligned opportunities won and paid (%)", 0, 100, 75, 5, key="paid")
+    plan = Inventory(windows, length, 180, Decimal(str(factor)), match, paid)
+    values = [
+        ("Total requests", "1,000"),
+        ("Inside windows", f"{plan.inside:.1f}"),
+        ("Aligned", f"{plan.aligned:.1f}"),
+        ("Paid premium ads", f"{plan.wins:.1f}"),
+    ]
+    html(
+        '<div class="steps">'
+        + "".join(
+            f'<div class="step"><span class="meta">{label}</span><b>{value}</b></div>'
+            for label, value in values
+        )
+        + "</div>"
+    )
+    difference = plan.expected_change(Mix())
+    message = f"At the case prices, estimated net change is {'+' if difference >= 0 else '−'}₹{abs(difference):.2f} per 1,000 opportunities."
+    if difference > 0:
+        st.success(message)
+    else:
+        st.warning(message)
+    st.caption(
+        "The base terms are ₹180 premium, ₹105 general, 20 stationery ads at ₹90, full fill and ₹2 extra cost per 1,000. These settings stay fixed on this tab. Change the number of moments from one to five to test a package."
+    )
+    with st.expander("How the estimate works"):
+        st.write(
+            "Weight seconds inside the approved windows by their relative request rate. Divide by total weighted seconds. Multiply the resulting share by 1,000, the alignment rate and the paid win rate."
+        )
+        st.write(
+            "The calculation uses fractional expectations before rounding. Thirty-one whole premium placements beat the control. Never add page refreshes to increase the count."
+        )
+        st.write(
+            "The single-match simulator implements one century rule. A multi-moment contract is a commercial scenario. Validate the number and duration of qualifying events from publisher logs."
+        )
+
+
 def economics():
     heading("Illustrative model / 1,000 opportunities", "When does verification pay?")
     st.write(
@@ -309,10 +363,19 @@ st.html(ROOT / "assets/style.css")
 html(f"""<div class="nav"><div class="brand">Context<i>Sync</i></div>
 <div class="site-links"><a href="{REPO}/tree/main/docs" target="_blank" rel="noopener">Documentation</a>
 <a href="{REPO}" target="_blank" rel="noopener">GitHub</a></div></div>""")
+dashboard = st.container()
 ad = campaign_controls()
 for tab, render in zip(
-    st.tabs(["Match replay", "Compare rules", "Build a request", "Economics"]),
-    [lambda: live(ad), lambda: comparison(ad), lambda: builder(ad), economics],
+    dashboard.tabs(
+        ["Match replay", "Compare rules", "Build a request", "Inventory", "Economics"]
+    ),
+    [
+        lambda: live(ad),
+        lambda: comparison(ad),
+        lambda: builder(ad),
+        inventory,
+        economics,
+    ],
     strict=True,
 ):
     with tab:

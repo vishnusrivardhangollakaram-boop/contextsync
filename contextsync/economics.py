@@ -48,3 +48,56 @@ class Mix:
         hurdle = self.cost * 1000 + 15 * self.paper + 105 * self.empty
         count = int(hurdle // (self.rate - 105)) + 1
         return count if count <= 1000 - self.paper - self.empty else None
+
+
+@dataclass(frozen=True)
+class Inventory:
+    """Expected reach for non-overlapping, approved windows in a single story.
+
+    Traffic during a window can differ from ordinary traffic. Normalize by the
+    weighted total so bursts never create extra requests in the denominator.
+    """
+
+    windows: int = 1
+    seconds: int = 120
+    duration_minutes: int = 180
+    traffic_factor: Decimal = Decimal(1)
+    alignment_pct: int = 80
+    paid_win_pct: int = 75
+
+    def __post_init__(self):
+        if (
+            self.seconds <= 0
+            or self.windows < 0
+            or self.duration_minutes <= 0
+            or self.traffic_factor <= 0
+        ):
+            raise ValueError(
+                "Use a positive duration, traffic factor and window length"
+            )
+        if self.windows * self.seconds > self.duration_minutes * 60:
+            raise ValueError("Remove overlapping time before modelling inventory")
+        if any(not 0 <= v <= 100 for v in (self.alignment_pct, self.paid_win_pct)):
+            raise ValueError("Percentages must be in [0, 100]")
+
+    @property
+    def inside(self):
+        covered = self.windows * self.seconds
+        weighted = covered * self.traffic_factor
+        return 1000 * weighted / (self.duration_minutes * 60 - covered + weighted)
+
+    @property
+    def aligned(self):
+        return self.inside * self.alignment_pct / 100
+
+    @property
+    def wins(self):
+        return self.aligned * self.paid_win_pct / 100
+
+    def expected_change(self, mix: Mix):
+        """Swap in the reachable volume, retaining non-premium losses and costs."""
+        available = Decimal(1000 - mix.empty - mix.paper)
+        return (
+            mix.change
+            + (min(self.wins, available) - mix.premium) * (mix.rate - 105) / 1000
+        )

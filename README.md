@@ -4,7 +4,7 @@
 
 ContextSync is a working simulation of contextual targeting in an existing display ad server. A sponsor can bid for a milestone only when the adjacent story revision and the official scorer support the same event. The experiment asks whether this extra check earns enough to justify the publisher integration.
 
-[Product documentation](docs/README.md) · [Sample decision](examples/current.json) · [Replay data](examples/replay.csv)
+[Live Streamlit demo](https://contextsync-cricket.streamlit.app/) · [Product documentation](docs/README.md) · [Sample decision](examples/current.json) · [Replay data](examples/replay.csv)
 
 ## Try the two-minute demo
 
@@ -12,7 +12,8 @@ ContextSync is a working simulation of contextual targeting in an existing displ
 2. Restore **ContextSync**. Choose **Correction**, **Late replay**, then **New century**. Both tabs now say 100. One still refers to the withdrawn event E42. Only E57 can qualify.
 3. In **Compare rules**, compare 16 identical opportunities across four policies. Download the 64-row CSV for an independent audit.
 4. In **Build a request**, set the scorer to E42 confirmed. Switch the final check from Unchanged to Scorer retracts and then New hold. Inspect the reason for each outcome.
-5. In **Economics**, switch from Base case to Weak demand and Fill loss. See how a price premium can still lose money.
+5. In **Inventory**, compare one 120-second window with five. Under the illustrative base terms, one century loses ₹1.80 per 1,000 opportunities. Five approved windows would earn an additional ₹0.20.
+6. In **Economics**, switch from Base case to Weak demand and Fill loss. See how a price premium can still lose money.
 
 ## Run locally
 

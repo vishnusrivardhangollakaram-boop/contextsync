@@ -49,3 +49,18 @@
 @media(max-width:1020px){.cs .Cricket::after{width:80px;height:80px;right:4%}.cs .inside{padding:13px}.cs .ad{padding:13px}.cs .runs{font-size:2.4rem}.cs .article{font-size:1.28rem}}
 @media(max-width:860px){.cs .ad b{font-size:1.15rem}.cs .Cricket::after{width:64px;height:64px}.cs .nav{gap:4px}.cs .score{padding-right:10px}.cs .headline{gap:11px}.cs .ad{min-height:115px}.cs .meta{font-size:.84rem}.cs .bar{padding:10px 12px}}
 @media(max-width:630px){.cs .rationale{min-height:unset}.cs .site-links{gap:13px;font-size:.85rem}.cs .nav{padding:11px 14px}.cs .ad b{font-size:clamp(1.02rem,5vw,1.42rem)}.cs .result{padding:18px}.cs .result .big{font-size:2.85rem}}
+
+@media(min-width:850px) and (max-height:880px){
+  .stMainBlockContainer [data-testid="stVerticalBlock"]{gap:.7rem}
+  .cs .nav{padding:8px 19px}.cs .main-h{font-size:2rem;margin-bottom:0}
+  .cs .headline{min-height:60px;margin-bottom:13px}.cs .ad{min-height:114px}
+  .cs .Cricket::after{height:89px;width:89px}
+  .cs .inside{padding:13px 18px}.cs .bar{padding:8px 16px}
+  .cs .feed{padding:10px 15px}.cs .runs{font-size:2.5rem}
+  .cs .reason{margin:12px 0 4px}
+}
+.cs .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:20px;padding:10px 0}
+.cs .step{border-top:3px solid #b5d9cc;padding:13px 0}
+.cs .step b{font-size:2rem;letter-spacing:-.04em;display:block}
+.cs .step:last-child{color:var(--green);border-color:var(--green)}
+
