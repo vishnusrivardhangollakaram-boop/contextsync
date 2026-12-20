@@ -267,11 +267,11 @@ def preview(campaign):
             + str(active_line().cpm)
             + " CPM"
         )
+    st.session_state.setdefault("sample", "Phone review")
     example = (
         st.pills(
             "Article examples",
             list(SAMPLES),
-            default="Phone review",
             key="sample",
             label_visibility="collapsed",
         )

@@ -28,6 +28,15 @@ class DashboardTest(unittest.TestCase):
         self.assertEqual(self.app.metric[0].value, "House")
         self.assertFalse(self.app.exception)
 
+    def test_guardrails_have_priority(self):
+        self.assertTrue(
+            any("1.5 percentage points" in w.value for w in self.app.warning)
+        )
+        self.app.slider(key="lost").set_value(5).run()
+        self.assertTrue(
+            any("modeled fill and yield checks pass" in w.value for w in self.app.info)
+        )
+
     def test_economics_sensitivity(self):
         self.app.slider(key="lost").set_value(25).run()
         self.assertIn("−₹0.25", self.outputs())
@@ -44,6 +53,7 @@ class DashboardTest(unittest.TestCase):
     def test_advertiser_path(self):
         self.save()
         self.assertEqual(self.app.session_state["sample"], "Travel")
+        self.assertFalse(any("Session State API" in w.value for w in self.app.warning))
         self.assertIn("Winning bid of ₹185 CPM", self.outputs())
         self.app.text_input(key="phrases").set_value("lake hotels")
         self.save()

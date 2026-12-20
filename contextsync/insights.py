@@ -127,6 +127,16 @@ def economics():
     st.caption(
         "At the defaults, 80 better bids add ₹4.00. Losing 15 fills costs ₹1.35. After ₹2.00 in extra cost, net gain is ₹0.65. Change lost fills to 25 and the gain disappears."
     )
+    if lost > 5:
+        st.warning(
+            f"Hold expansion. Losing {lost} of 1,000 paid impressions reduces fill by {lost / 10:.1f} percentage points. The proposed limit is 0.5 points, even with positive net yield."
+        )
+    elif p.delta <= 0:
+        st.warning("Hold expansion. The model does not clear incremental costs.")
+    else:
+        st.info(
+            "The modeled fill and yield checks pass. Measure relevance, service latency, buyer results and platform margin in shadow and pilot testing before deciding to scale."
+        )
     with st.expander("Live example · Inventory and economics in one calculation"):
         st.write(
             "One 180-minute match, 1,000 requests and no additional refresh. The premium campaign uses the CPM and timing settings from Live updates. Standard cricket demand pays ₹105 CPM."

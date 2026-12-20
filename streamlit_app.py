@@ -42,6 +42,11 @@ def values(**settings):
     st.session_state.update(settings)
 
 
+def reset_playback():
+    for k in ("moment", "rule", "bid", "fresh", "window", "fallback"):
+        st.session_state.pop(k, None)
+
+
 def file_csv(rows):
     buf = StringIO()
     writer = csv.DictWriter(buf, fieldnames=list(rows[0]))
@@ -76,10 +81,10 @@ def campaign_controls():
 
 def live(ad):
     heading("Simulated live blog / Match M17", "Can the ad celebrate yet?")
+    st.session_state.setdefault("moment", LABELS[1])
     moment = st.pills(
         "Match state",
         LABELS,
-        default=LABELS[1],
         key="moment",
         label_visibility="collapsed",
     )
@@ -110,15 +115,7 @@ def live(ad):
     reset.button(
         "Reset",
         key="reset_live",
-        on_click=values,
-        kwargs={
-            "moment": LABELS[1],
-            "rule": Rule.BOTH.value,
-            "bid": 180,
-            "fresh": 15,
-            "window": 120,
-            "fallback": True,
-        },
+        on_click=reset_playback,
         width="stretch",
     )
     for side, col in enumerate(st.columns(2, gap="medium")):
