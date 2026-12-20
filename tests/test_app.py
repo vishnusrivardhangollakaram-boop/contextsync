@@ -34,3 +34,13 @@ class DashboardTest(unittest.TestCase):
         self.app.button[4].click().run()
         self.assertEqual(self.app.slider(key="miss").value, 50)
         self.assertFalse(self.app.exception)
+
+    def test_editor_changes_the_live_eligibility(self):
+        self.app.text_input[0].set_value("Apple pie recipe")
+        self.app.text_area[0].set_value("Cinnamon and butter").run()
+        self.assertFalse(self.app.exception)
+        html = " ".join(block.proto.body for block in self.app.get("html"))
+        self.assertIn("Winning bid of ₹140 CPM", html)
+        self.app.number_input[0].set_value(200).run()
+        html = " ".join(block.proto.body for block in self.app.get("html"))
+        self.assertIn("No eligible bid clears the floor", html)

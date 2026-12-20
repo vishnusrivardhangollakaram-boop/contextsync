@@ -78,7 +78,9 @@ def audit_table(rows: list[dict]) -> str:
         return f"₹{v:.3f}" if k == "Gross" else escape(str(v))
 
     body = "".join(
-        "<tr>" + "".join(f"<td>{cell(k, v)}</td>" for k, v in row.items()) + "</tr>"
+        ('<tr class="chosen">' if row.get("Decision") == "Won" else "<tr>")
+        + "".join(f"<td>{cell(k, v)}</td>" for k, v in row.items())
+        + "</tr>"
         for row in rows
     )
     return f"<div class='audit'><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>"

@@ -20,6 +20,8 @@ class Choice(StrEnum):
     GENERAL = "Cricket"
     PAPER = "Stationery"
     HOUSE = "House"
+    MOBILE = "Mobile"
+    KITCHEN = "Kitchen"
 
 
 @dataclass(frozen=True)
@@ -126,6 +128,31 @@ class Decision:
     retry: bool = False
 
 
+def safety_block(page: Page, final_hold: bool = False) -> str:
+    """Editorial policy and publisher approval always precede pricing."""
+    if page.hold or final_hold:
+        return "EDITORIAL_HOLD"
+    if (
+        not page.approved
+        or not page.revision
+        or not page.story
+        or page.slot != "summary-1"
+    ):
+        return "UNVERIFIED_PAGE"
+    return ""
+
+
+def allocate(bids: tuple[Bid, ...], hard: str = "") -> Bid:
+    """Shared stand-in for existing allocation. Stable order breaks equal bids."""
+    if hard:
+        return Bid(Choice.HOUSE, 0, hard)
+    return max(
+        (b for b in bids if b.eligible),
+        key=lambda b: b.cpm,
+        default=Bid(Choice.HOUSE, 0, "NO_DEMAND"),
+    )
+
+
 DEFAULT_CAMPAIGN = Campaign()
 
 
@@ -141,11 +168,7 @@ def evaluate(
     p, f, ad = ctx.page, ctx.ledger, campaign
     if not isinstance(rule, Rule):
         raise TypeError("Unknown rule")
-    hard = ""
-    if p.hold or ctx.final_hold:
-        hard = "EDITORIAL_HOLD"
-    elif not p.approved or not p.revision or not p.story or p.slot != "summary-1":
-        hard = "UNVERIFIED_PAGE"
+    hard = safety_block(p, ctx.final_hold)
     topic = "" if p.topic == "cricket" else "WRONG_TOPIC"
     match = "" if p.match == ad.match else "WRONG_MATCH"
     page_ok = ad.accepts(p.disclosed)
@@ -190,12 +213,7 @@ def evaluate(
         Bid(Choice.GENERAL, 105, broad or "ELIGIBLE"),
         Bid(Choice.PAPER, 90, hard or "ELIGIBLE"),
     )
-    # Stable order breaks equal bids in the simulator only.
-    best = max(
-        (b for b in bids if b.eligible),
-        key=lambda b: b.cpm,
-        default=Bid(Choice.HOUSE, 0, hard),
-    )
+    best = allocate(bids, hard)
     precise = best.creative is Choice.CENTURY
     # Evaluate each baseline against the same evidence, independently of selection.
     conflict = precise and fresh and not same

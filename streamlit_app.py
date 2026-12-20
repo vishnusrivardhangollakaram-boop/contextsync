@@ -2,6 +2,7 @@
 
 import base64
 import csv
+from dataclasses import asdict
 from decimal import Decimal
 from io import StringIO
 from pathlib import Path
@@ -11,13 +12,14 @@ import streamlit as st
 from contextsync.economics import Inventory, Mix
 from contextsync.engine import Campaign, Rule, evaluate, trace
 from contextsync.replay import EDITIONS, MOMENTS, context, replay, sandbox, summary
+from contextsync.topics import CATALOG, SAMPLES, target
 from contextsync.views import WHY, audit_table, reader_html
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/vishnusrivardhangollakaram-boop/contextsync"
 LABELS = [m.label for m in MOMENTS]
 st.set_page_config(
-    page_title="ContextSync | Live cricket", page_icon="🏏", layout="wide"
+    page_title="ContextSync | Contextual targeting", page_icon="🏏", layout="wide"
 )
 
 
@@ -53,7 +55,7 @@ def file_csv(rows):
 
 
 def campaign_controls():
-    with st.expander("Campaign settings", expanded=False):
+    with st.expander("Live cricket campaign settings", expanded=False):
         st.caption(
             "The replay, policy comparison and request builder share these settings. Inventory and Economics have independent assumptions."
         )
@@ -246,6 +248,116 @@ def builder(ad):
         st.json(trace(ctx, ad, Rule.BOTH), expanded=False)
 
 
+def page_demo():
+    heading("Contextual targeting / Publisher preview", "Which ad fits this page?")
+    st.write(
+        "Switch between Apple phone and Apple pie, or edit the article. The server checks the topic before comparing prices."
+    )
+    example = (
+        st.pills(
+            "Sample article",
+            list(SAMPLES),
+            default="Apple phone",
+            key="sample",
+            label_visibility="collapsed",
+        )
+        or "Apple phone"
+    )
+    title, body = SAMPLES[example]
+    left, right = st.columns([1, 1.05], gap="large")
+    with left:
+        title = st.text_input(
+            "Article headline", value=title, key="title_" + example, max_chars=180
+        )
+        body = st.text_area(
+            "Adjacent text",
+            value=body,
+            key="body_" + example,
+            height=100,
+            max_chars=1200,
+        )
+        st.caption(
+            "Use sample text only. The demo sends your input to Streamlit for processing. It does not fetch URLs or call external classification services."
+        )
+        a, b = st.columns([1.4, 1])
+        state = a.selectbox(
+            "Publisher policy",
+            ["Approved", "Unknown", "Editorial hold"],
+            key="approval",
+        )
+        floor = b.number_input(
+            "CPM floor (₹)", min_value=0, max_value=500, value=0, key="floor"
+        )
+        signals, bids, winner = target(
+            title,
+            body,
+            approved=state == "Approved",
+            hold=state == "Editorial hold",
+            floor=floor,
+        )
+        words = ", ".join(signals.matched.get(signals.topic, []))
+        evidence = words or "No topic clears the evidence threshold."
+        html(
+            f'<div class="explain"><div class="k">Topic / {signals.topic}</div>{evidence}</div>'
+        )
+    with right:
+        chosen = next((c for c in CATALOG if c.creative == winner.creative), None)
+        line = f"Ad / {chosen.line}" if chosen else "Publisher message"
+        copy = chosen.copy if chosen else "Continue reading."
+        why = {
+            "EDITORIAL_HOLD": "Commercial ads paused by policy.",
+            "UNVERIFIED_PAGE": "Missing content or page approval.",
+            "NO_DEMAND": "No eligible bid clears the floor.",
+        }
+        verdict = why.get(winner.reason, f"Winning bid of ₹{winner.cpm} CPM")
+        html(f"""<div class="ad {winner.creative.value} articlead"><div class="k">{line}</div><b>{copy}</b></div>
+        <div class="reason">{verdict}</div>""")
+        labels = {
+            "WRONG_TOPIC": "Other topic",
+            "EDITORIAL_HOLD": "On hold",
+            "UNVERIFIED_PAGE": "No approval",
+            "BELOW_FLOOR": "Below floor",
+            "ELIGIBLE": "Outbid",
+        }
+        rows = [
+            {
+                "Campaign": c.line,
+                "CPM": f"₹{bid.cpm}",
+                "Decision": "Won" if bid == winner else labels[bid.reason],
+            }
+            for c, bid in zip(CATALOG, bids, strict=True)
+        ]
+        html(audit_table(rows))
+        if signals.topic == "Cricket" and winner.cpm:
+            st.caption(
+                "Text alone can qualify a general cricket ad. Open Match replay to test a claim about a particular score."
+            )
+        elif signals.restricted:
+            st.caption(
+                "A sensitive term pauses commercial ads even when the publisher selects Approved."
+            )
+        else:
+            st.caption(
+                "Only Paper Club has broad approval. All commercial ads require an approved page and must meet the price floor."
+            )
+    with st.expander("Inspect the targeting rule and auction record"):
+        st.write(
+            "Each distinct supported term counts twice in the headline or once in the excerpt. A topic needs two terms, a score of at least three and a lead of at least two. Repetition does not add weight. Apple alone carries no score."
+        )
+        st.write(
+            "The topic rules and small sensitive-word list illustrate the mechanism in English. Production requires a validated taxonomy and publisher safety controls."
+        )
+        st.json(
+            {
+                "classification": asdict(signals),
+                "approval": state,
+                "floor": floor,
+                "candidates": [asdict(bid) for bid in bids],
+                "winner": asdict(winner),
+            }
+        )
+
+
 def inventory():
     heading(
         "Planning estimate / No ad refresh", "Can the match supply enough impressions?"
@@ -367,9 +479,17 @@ dashboard = st.container()
 ad = campaign_controls()
 for tab, render in zip(
     dashboard.tabs(
-        ["Match replay", "Compare rules", "Build a request", "Inventory", "Economics"]
+        [
+            "Page targeting",
+            "Match replay",
+            "Compare rules",
+            "Build a request",
+            "Inventory",
+            "Economics",
+        ]
     ),
     [
+        page_demo,
         lambda: live(ad),
         lambda: comparison(ad),
         lambda: builder(ad),
