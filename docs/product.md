@@ -1,72 +1,73 @@
 # Product requirements
 
-[Documentation](README.md) / [Open the app](https://contextsync-cricket.streamlit.app/)
+[Overview](README.md) / [Decision logic](targeting.md) / [Experiment](business-case.md)
 
 **Decision requested**  
-Fund a time-boxed integration and an offline assessment. Start live traffic only if actual eligible inventory and a sponsor quote clear the commercial threshold. A single century is an excellent way to test correctness and a weak standalone product under the reference assumptions.
+Approve one read-only integration with a publisher’s existing display server. Fund a paid pilot only if publisher and advertiser evidence clears the launch gates. The initial customer is an editorial publisher that sells direct campaigns across multiple sections and controls the ad slot beside its story.
 
-## General product scope
+## Why this problem
 
-An existing ad server already knows prices, budgets and delivery priorities. The proposed addition would narrow eligible campaigns using publisher-approved page context. Ordinary ads need only suitable context and the existing checks. Fact-specific ads face a second check on the actual revision. See the [topic matcher and its limits](targeting.md). Live sports is the first pilot segment.
+A section label may be too broad, a headline may be ambiguous and a winning creative can become inappropriate between auction and display. An operator often has to reconcile these decisions across the content system, ad server and campaign report. The hypothesis is that a shared rule, applied at the slot, can reduce preventable mismatches while preserving eligible revenue.
 
-## Problem and customer
+The feature has two jobs. First, match ads to suitable content regardless of the price offered by competing campaigns. Second, give the operator enough evidence to explain why an ad ran or lost eligibility. The server remains responsible for commercial allocation.
 
-Live pages break a common shortcut. The URL identifies a story, while the reader sees a particular revision of a block. An ad can accurately quote the latest score and still reveal an update before the adjacent copy does. The opposite error occurs when a corrected fact survives on screen. The cost could include lost trust, manual corrections and buyer credits. Measure those costs before claiming a benefit.
-
-| Participant | Job and failure | Evidence required |
+| Participant | Job and risk | What would establish value |
 |---|---|---|
-| **Publisher ad operations, primary user** | Book a sponsor once, release the right variant and answer a disputed impression without assembling a timeline manually. | Reconstruct the last corrected live story with the operator. Time setup and exception handling. |
-| Sponsor or agency, paying customer | Pay the premium only for a permitted moment. Preserve reach on ordinary sports coverage. | Collect separate prices, approved messages, proof requirements and thresholds for qualified actions. |
-| Reader | Follow a match in the order the publisher presents it. | Test delayed and corrected versions with readers. Ask what happened and which content revealed it first. |
-| Publisher editor | Pause every commercial message around an injury or other restriction. | Verify that the editor’s override propagates to cached opportunities and pending renders. |
-| Platform team | Earn enough incremental fees to cover feed, engineering and support costs. | Estimate contribution after integration, ongoing service cost and displaced demand. |
+| Publisher ad operations, primary user | Configure once, preview a placement, investigate disputed delivery. A static section can miss the story’s meaning. | Compare setup minutes, exceptions and net yield against the current rule on the same templates. |
+| Advertiser or agency, payer | Buy an approved environment at an acceptable cost. A device recall may be on-topic and unsuitable. | Confirm exclusions, price, delivery and cost per qualified action. Obtain a real quote before rollout. |
+| Editor | Update a story and stop ads immediately when its status changes. | Replay one correction and verify the pending display and cached records respect the hold. |
+| Reader | Read without an irrelevant, misleading or premature message. | Independently label placements, ask which details an ad disclosed and measure complaints and continued reading. |
+| Platform | Cover new processing and support costs while making rules reusable. | Positive contribution after delivery, credits, support and implementation. Compare rollout effort across templates. |
 
-These are proposed interviews and evidence requirements. No customer interviews, revenue tests or proprietary logs are claimed.
+These are discovery hypotheses. There are no claimed interviews, live purchase orders or measured revenue gains.
 
-## Why this first segment?
+## Why this segment first?
 
-Target publishers with repeated high-traffic live blogs, direct sponsorships, reliable structured updates, access to the summary beside a slot and editorial authority. A cricket century makes the gap between a correct number and the correct event easy to see. An evergreen story has less revision risk. A video stream needs player timing and rights. An open exchange may give the host no control over third-party creative variants. Those paths add dependencies before proving demand.
+Start with mobile reviews and travel guides on a single English article template. Both have explicit intent signals, adjacent text and buyers whose current campaigns can serve as controls. Collect independent examples before assuming either segment pays a premium. Cooking and fitness are useful cross-category tests. Cricket illustrates a harder case where the meaning of a slot depends on a current fact.
+
+| Approach | Setup | What it handles | What remains exposed |
+|---|---|---|---|
+| Existing section key | Low if mapped | Stable sections with good metadata | Mislabelled pages, mixed topics and revisions |
+| Text-only classifier | Low initial effort | Missing tags with strong textual evidence | Sparse headlines and unsupported languages |
+| Publisher-specific joint rule | Depends on existing infrastructure | Section, policy, freshness and exact-event checks if implemented | Separate implementation and evidence collection per publisher |
+| Shared contextual filter | Requires publisher integration | Consistent campaign constraints, trace, revision check and optional verified claim | Mapping effort, false exclusions, auction latency and commercial acceptance |
+
+**Build or keep the local rule?** The reference publisher implementation ties the shared rule across the 16 live replay cases. If the local solution reaches the same quality at lower total cost, retain it. Measure incremental value through onboarding time, exception rate, consistency across templates and renewal intent. A standalone keyword classifier is insufficient differentiation.
 
 ## Operator journey
 
-| Step | Existing action | Pilot change | Failure response |
-|---|---|---|---|
-| Book | Agree sponsorship and price. | Declare match, player, milestone, campaign window and two approved creatives with individual prices. | Reject missing eligibility rules. Make general fallback opt-in. |
-| Preview | Check creative and inventory forecasts. | Replay late, duplicated and revoked events against real page revisions. Estimate reach from eligible requests. | Narrow or decline a guarantee when evidence coverage is weak. |
-| Activate | Run the normal ad slot. | Resolve approved editorial metadata, nominate one sponsor variant, then run the existing auction. | Leave unaffected demand in competition where allowed. |
-| Display | Confirm that the slot rendered. | Recheck the revision, editorial policy and event. Log one actual outcome per opportunity. | Cancel a stale claim and permit at most one safe retry inside the existing deadline. |
-| Reconcile | Report delivery and buyer exceptions. | Join rendered outcome to the winning rule, evidence versions and price. | Separate render-time errors from later corrections. Never treat a blocked bid as revenue saved. |
-
-## Alternatives
-
-| Criterion | General category | Page tag alone | Scorer alone | Publisher-specific joint rule | Shared ContextSync rule |
-|---|---|---|---|---|---|
-| Capture premium with a confirmed milestone | No | Yes | Yes | Yes | Yes |
-| Protect a delayed tab | Avoids all claims | Yes | No | If implemented | Yes |
-| Suppress a stale tab after a correction | Avoids all claims | No | Yes | If implemented | Yes |
-| Make reusable evidence available across campaigns | No milestone evidence | Depends on implementation | Feed only | Publisher owns tooling | Proposed common trace |
-| Incremental work | Lowest | Tag revision | Feed integration | Per-template engineering | Common rule plus partner integration |
-
-A capable publisher could implement equivalent behavior with its current key-value system. Benchmark against that policy and its actual implementation cost. If it performs just as well at lower total cost, keep it. The simulated page tag is deliberately simple and does not represent the capabilities of a vendor product.
-
-## Scope and acceptance
-
-| Priority | Requirement | Acceptance check |
+| Step | Today’s assumed workflow | Change in the proposed workflow |
 |---|---|---|
-| Must | Extract a defensible topic from the page. | Separate phone reviews from recipes. On weak evidence, admit broad demand only if independently approved. Never bypass the floor. |
-| Must | Map a display slot to a trusted page revision and topic. | Unverified page or editorial hold admits zero commercial ads. A safe off-topic page can admit independent demand. |
-| Must | Match an approved claim to an active event. | Reject wrong match, player, milestone, expired window, missing disclosure, stale heartbeat and retired event IDs. |
-| Must | Protect allocation integrity. | At most one variant per sponsor. The ₹90 independent campaign beats a ₹70 nominated creative. No silent price substitution. |
-| Must | Handle a change before display. | Cancel the precise creative if the page changes or scorer retracts. A new hold overrides a fallback. Count at most one billable render. |
-| Must | Provide an auditable reason and measure trade-offs. | Export a reproducible replay including every rejection category and compare the four policies on identical requests. |
-| Should | Package multiple approved moments. | Deduplicate overlapping windows and test reach, buyer caps, brand fit and incremental setup cost. Only the inventory calculator models this today. |
-| Later | Support additional sports and templates. | Require an authoritative event source, a fresh policy review and a separately viable commercial case. |
+| Book | Approve a creative, eligible inventory and price. | Record allowed topics, intent, sensitive contexts, excluded phrases and evidence requirement. |
+| Preview | Inspect a fixed page or section. | Change copy, section, floor or policy. Explain exclusions before launch. |
+| Publish | The content service publishes the article. | Ingest the revision and prepare its context off the auction path. |
+| Serve | Existing policy, deal, pacing and auction logic select a winner. | Admit eligible candidates before allocation. Recheck the chosen revision before display. |
+| Reconcile | Review aggregate delivery and handle exceptions manually. | Join an opportunity to the actual display and the reason for any cancellation or fallback. |
 
-The prototype simulates a single directly managed slot. A real CMS adapter, feed license, publisher contracts, identity and consent systems, ad delivery, billing and scalable storage are outside the build. Generative copy, screen scraping and consumer profiling add risk without improving the exact-event check.
+## Prioritisation and acceptance
 
-## Discovery and first sale
+Priority follows the cost of a wrong decision, the breadth of affected inventory and implementation dependency. A hold outranks an additional eligible bid. A simple rule ships before a learned classifier because it gives operators an inspectable control.
 
-1. Ask two publisher operators to walk through their most recent score correction using the actual interface. Can the system reconstruct which revision was adjacent to the ad? How did they settle an exception?
-2. Ask a sponsor to quote a general placement, one verified milestone and a package. Ask which outcome justifies each price, how to handle a withdrawn event and which player or team rights they hold.
-3. Give the integration team a captured, permissioned timeline. Compare a simple publisher rule with a shared rule on effort, correctness, latency and auditability.
-4. Offer a capped direct pilot with no guaranteed performance uplift. Invoice only verified paid renders on agreed terms. Scale to a multi-moment package only with demonstrated supply and buyer value.
+| Priority | Feature | Acceptance test |
+|---|---|---|
+| MVP | Advertiser campaign controls | Save a travel campaign at ₹185. Change its bid, intent and excluded phrases and see each affect eligibility. |
+| MVP | Context and uncertainty | Separate a mobile review from a recipe, abstain on ambiguous text and suppress narrow bids when trusted section and confident text disagree. |
+| MVP | Publisher restrictions | Unknown approval, missing content, editorial hold and emergency language block every paid bid. |
+| MVP | Existing allocation | Apply the existing floor, send only eligible candidates and respect independent demand. A high incompatible bid cannot win. |
+| MVP | Final check and decision receipt | A changed article can trigger one safe replacement. Removing approval results in no paid display. Export one final accounting outcome. |
+| Conditional extension | Factual creative | A specific claim requires trusted current evidence. A withdrawn or stale event cannot qualify. No arbitrary article can certify a score. |
+| Next | Calibrated models and broader coverage | Expand only after labelled holdouts show gains over partner metadata and maintain acceptable suitability. |
+| Later | Self-service integrations across publishers and additional formats | Validate demand, format-specific controls, support cost and repeatability first. |
+
+## Commercial and technical assumptions
+
+1. The publisher can identify the version adjacent to a slot and provide a reliable hold signal. If it cannot, do not offer revision-dependent inventory.
+2. At least one buyer values contextual placement enough to provide differentiated bids. Compare offers with the incumbent yield, including the cost of losing fill.
+3. Existing consent, pacing, deal priority, format, billing and tracking remain in force. The prototype only simulates the eligibility and display path with equal-priority candidates.
+4. Short English excerpts are suitable for an initial human-labelled study. Measure coverage by section, language and device. Unsupported pages fall back only where independently permitted.
+
+## Discovery before spend
+
+Ask two publishers for recent disputes, a sample of permitted revision histories and the existing targeting rule. With an advertiser, inspect accepted and excluded placements and agree on a qualified action and price. Run a timed operator task on both approaches, including reproducing a rejection. Confirm acceptable added latency with the serving owner. If the incidence or value of preventable errors is low, limit the investment to better logging.
+
+The prototype stores one custom test campaign per session. Real contracts, publisher authentication, model hosting, live ads, billing, dashboards fed by real impressions and a live scoring licence remain outside this build.

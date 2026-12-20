@@ -17,6 +17,8 @@ def assess():
     out = []
     for r in items:
         title = r["headline"]
+        # Zero separates unrelated captured features so sorting cannot invent phrases.
+        extra = r["extra_terms"] + r["extra_phrases"]
         out.append(
             {
                 "ID": r["id"],
@@ -24,6 +26,8 @@ def assess():
                 "Expected": r["expected"],
                 "Earlier": old_classify(title, "").topic,
                 "Current": classify(title, "").topic,
+                "With excerpt": classify(title, " 0 ".join(extra)).topic,
+                "Added evidence": ", ".join(extra),
                 "Source": r["source"],
             }
         )
@@ -97,7 +101,7 @@ def reference_check():
 
 if __name__ == "__main__":
     data = assess()
-    for k in ("Earlier", "Current"):
+    for k in ("Earlier", "Current", "With excerpt"):
         print(k, metrics(data, k))
     for record in reference_check():
         print(record)

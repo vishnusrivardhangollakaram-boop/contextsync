@@ -19,49 +19,58 @@ def amount(n):
 
 
 def evidence():
-    banner("Evidence  /  Text only", "Where does the classifier fall short?")
+    banner("Evidence  /  18 public titles", "What does nearby text add?")
     st.write(
-        "One headline from each of 18 public sources. Five supported topics and three outside them. The test uses no article body, ad price or publisher section."
+        "The same rules see each headline twice. The second pass adds words and phrases from the search excerpt as a proxy for article context. No publisher section, user data or bid price enters either pass."
     )
     items = assess()
-    old = metrics(items, "Earlier")
-    new = metrics(items)
+    title = metrics(items)
+    combined = metrics(items, "With excerpt")
     cols = st.columns(4)
     for col, label, val in zip(
         cols,
+        ["Headline only", "With excerpt", "Still unresolved", "Outside scope declined"],
         [
-            "Earlier rules",
-            "Current rules",
-            "Unresolved in scope",
-            "Outside scope declined",
-        ],
-        [
-            f"{old['correct']} / {old['eligible']}",
-            f"{new['correct']} / {new['eligible']}",
-            str(new["misses"]),
-            f"{new['oos']} / 3",
+            f"{title['correct']} / {title['eligible']}",
+            f"{combined['correct']} / {combined['eligible']}",
+            str(combined["misses"]),
+            f"{combined['oos']} / 3",
         ],
         strict=True,
     ):
         col.metric(label, val)
     st.info(
-        "The new rules identify 8 of 15 supported headlines and abstain on 7. All 8 proposed topics match their labels on this small set. Use a trusted publisher section or safe fallback when the text is sparse."
+        "Extra context recovered five supported titles. The Italy guide and the Australia–India series report remained unclear. Test publisher labels and safe fallback on those pages."
     )
     st.caption(
-        "Exploratory test only. The earlier dictionary covers three topics. Both versions see the same inputs. The new rules also support travel and fitness. Headlines were collected after fixing the rules. Reference topics reflect the search categories and have no independent human review."
+        "Small convenience sample with topic-specific searches. Search snippets can reflect the query and differ from real slot text. Reference labels have no independent review. The earlier three-topic baseline is included in the CSV."
     )
     which = st.radio(
-        "Show headlines", ["Unresolved", "All", "Outside scope"], horizontal=True
+        "Show headlines",
+        ["Recovered", "Unresolved", "All", "Outside scope"],
+        horizontal=True,
     )
+
+    def include(x):
+        if which == "Recovered":
+            return (
+                x["Current"] == "Unclear"
+                and x["With excerpt"] == x["Expected"] != "Unclear"
+            )
+        if which == "Outside scope":
+            return x["Expected"] == "Unclear"
+        return which == "All" or x["Expected"] != x["With excerpt"]
+
     view = [
-        x
+        {
+            "Headline": x["Headline"],
+            "Title only": x["Current"],
+            "With excerpt": x["With excerpt"],
+            "Expected": x["Expected"],
+            "Source": x["Source"],
+        }
         for x in items
-        if which == "All"
-        or (
-            x["Expected"] == "Unclear"
-            if which == "Outside scope"
-            else x["Expected"] != x["Current"]
-        )
+        if include(x)
     ]
     st.dataframe(
         view,

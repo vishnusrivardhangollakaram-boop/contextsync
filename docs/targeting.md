@@ -1,45 +1,64 @@
-# Page context and campaign selection
+# Context and campaign decision specification
 
-[Documentation](README.md) / [Prototype](https://contextsync-cricket.streamlit.app/) / [Scoring code](../contextsync/topics.py)
+[Overview](README.md) / [Serving implementation](../contextsync/serving.py) / [Classifier](../contextsync/topics.py) / [Acceptance tests](../tests/test_serving.py)
 
-**The decision.** A high bid buys access to an eligible opportunity. It does not make the ad relevant. ContextSync adds a candidate filter ahead of an existing allocation step and keeps the page revision available until display.
+**Operating principle.** Decide who is eligible before comparing prices. Keep an independently approved fallback. Cancel an invalid winning ad before it displays. Never count a cancellation as a paid impression.
 
-## How this fits the existing server
+## Inputs and trust
 
-| Existing step | Change | Stable boundary |
+The publisher identifies a story, the adjacent slot and its current revision. A trusted content management system (CMS) can supply the section and approval state. The demonstration lets a reviewer simulate those inputs. A production adapter must resolve them on the server.
+
+A buyer supplies approved copy, allowed topics, optional intent, a CPM bid, phrases to exclude, unsuitable environments and an optional strong-evidence requirement. Each custom campaign is a session-only test. The interface assumes approved, ordinary copy. Commercial review, authenticated editing, rights verification and structured factual creative approval remain production requirements.
+
+## 1. Produce a context record on each edit
+
+The demonstration uses transparent English rules to expose decisions and failure modes. Replace the dictionary with validated publisher or platform signals when available. Keep the exclusion and allocation logic independent of the classifier.
+
+| Signal | Rule |
+|---|---|
+| Terms | Lowercase alphabetic and numeric tokens. Each distinct term counts twice in the headline or once in the adjacent excerpt. Repetition contributes nothing. |
+| Phrases | Each distinct supported phrase adds three points. “Pancake batter” supports cooking. A bare “Apple” carries no topic score. |
+| Anchors | A category with at least one specific anchor gains one point. A single anchor or a known phrase can corroborate a topic. Other candidates need two distinct terms. |
+| Ambiguity | Require at least three points and a lead of two. Sports words such as “batter” and “runs” alone cannot authorise cricket. Political language suppresses narrow matching. |
+| Strength | Strong requires six points and a lead of three. Other accepted labels are moderate. These are rule tiers, not probabilities. |
+| Intent | Recognise purchase, news, instructional and research cues in that order. Otherwise label the page General. Intent is inferred from the content, never from the visitor’s history. |
+| Suitability | Emergency language is a hard stop. Recall, disruption and political cues can trigger additional advertiser exclusions. Explicitly negated injury phrases have limited handling. |
+
+### Resolve the publisher section
+
+| Text | Trusted section for this revision | Decision |
 |---|---|---|
-| Campaign setup | Attach accepted topics, exclusions and optional factual requirements to approved creatives. | Existing deals, price terms, budgets and pacing remain authoritative. |
-| Editorial publication | Normalize the title and the text near the slot, identify topic and safety signals, store a versioned record. | The ad request needs a reference to this record. No article body in the bid request. |
-| Ad request | Resolve the block, filter by publisher rules and topic, then check any live claims. | Existing consent and inventory rules apply. Unknown approval cannot be bought through. |
-| Allocation | Submit eligible candidates only. The demonstration uses equal-priority net CPM. | Production keeps its existing allocator and pricing terms. |
-| Display | Recheck the block and any time-sensitive facts. Record the served outcome and reason. | A retry stays inside the original deadline and cannot generate a second billable impression. |
+| Supported and unambiguous | Same or missing | Keep the text label. |
+| Supported and unambiguous | Different | Abstain. Permit only suitable, independently approved broad demand. |
+| Sparse or ambiguous | Available, no risk flag | Use the publisher label with moderate strength. |
+| Unclear with a risk flag | Available | Do not promote the section to a targetable label. Check all exclusions. |
+| Missing approval or emergency | Any | No paid ad, regardless of price. |
 
-## Reproducible article examples
+The demo joins a section only when supplied. The headline evaluation deliberately leaves it blank. A production system should compare a trusted-tag baseline against the combined policy and audit the rate of stale or incorrect section labels.
 
-The **Page targeting** tab is an ingest preview and auction in one screen. The controlled fields on this screen are simulated publisher inputs. A publisher backend would supply approvals in production.
+## 2. Filter, allocate and recheck
 
-| Example | Evidence | Eligible at the default floor | Winner |
-|---|---|---|---|
-| Apple phone | phone and camera in the headline, battery, lens, screen and smartphone in the excerpt | Pocket Glass ₹165, Paper Club ₹90 | Mobile at ₹165 |
-| Apple pie | pie and recipe in the headline, bake, fruit, cinnamon, butter and oven in the excerpt | Hearth ₹140, Paper Club ₹90 | Kitchen at ₹140 |
-| Live cricket | century, cricket, runs and batter | Boundary ₹105, Paper Club ₹90 | General cricket at ₹105 |
-| Ambiguous | Apple without corroborating topic evidence | Broad campaign only, if the page has independent approval | Paper Club at ₹90 |
-| Sensitive | Injury flag | No paid ads | House message |
+1. Resolve the approved record and mandatory publisher restrictions. Defer to existing consent, inventory, deal, pacing and budget controls in a real server.
+2. Filter the candidates by topic, risk, exact excluded phrases, accepted intent and evidence strength. A page containing a relevant phrase can still be unsuitable.
+3. If the creative makes a current factual claim, require a trusted attachment to the actual revision and a fresh matching external event. Only the unchanged **Live score** fixture has that binding. Free text cannot create one.
+4. Apply the CPM floor. Admit at most one variant per sponsor. The demonstration chooses the highest eligible net CPM, breaking ties by catalogue order. A production integration keeps the current allocator.
+5. On a changed article, resolve the new revision once. Clear any old section or fact binding. Recheck with the same floor and campaigns. An editorial stop or missing approval cancels commercial demand. A withdrawn fact may leave an ordinary topic ad eligible.
+6. Report the actual display once. A request that started with no paid winner cannot become a second sale because the page changed. A subsequent update requires a new natural ad opportunity.
 
-All values are synthetic CPMs in INR. Run Apple pie with a ₹150 floor. The phone bid exceeds the floor but fails the topic check. Neither eligible campaign clears the floor. The slot shows a publisher message.
+## 3. Reproduce the decisions
 
-### Topic scoring
+| Action | Expected default decision |
+|---|---|
+| Phone review / Apple pie | Pocket Glass ₹165 / Hearth ₹140. The phone bid cannot enter the recipe auction. |
+| Pancakes | Cooking wins 10 points to 4 for cricket. “Batter” and “runs” are ambiguous. |
+| Travel | Lakehouse ₹155. Save Wayfarer to win at ₹185. Add “lake hotels” as an exclusion and Lakehouse wins again. |
+| Fitness | Stride ₹125 outranks broad demand at ₹90. |
+| Recall | The fires cue stops all paid bids. Without an emergency cue, standard mobile demand still excludes recalls. |
+| Ambiguous | Only Paper Club can bid. A ₹100 floor removes it. |
+| Live score / scorer withdraws | A verified ₹180 creative gives way to a separately approved ₹105 ad. An editorial hold instead yields zero paid impressions. |
 
-1. Normalize the English title and adjacent excerpt to distinct lowercase alphabetic tokens. The token *apple* is intentionally neutral.
-2. Count each supported term once. Give a headline term two points and a term appearing only in the excerpt one. Repetition cannot increase the score.
-3. Require two distinct matched terms, a score of at least three and a two-point lead over the runner-up. Otherwise mark the topic unclear. These are transparent demonstration thresholds, not calibrated probabilities.
-4. Enforce publisher approval and hard exclusions. Then evaluate each candidate’s topic and CPM floor. Only eligible bids enter the shared allocator.
-5. For a fact-bearing creative, require the separate evidence described in the [integration design](integration.md). The words “one run short of a century” qualify a cricket topic. They can never authorize a century celebration.
+See [example decisions](../examples/) and the [live study](live.md). All bids are illustrative net INR per thousand impressions.
 
-The page preview and live replay share the same safety and allocation functions. They use two different input fixtures. Typed text never becomes authoritative sports evidence. The replay reads a structured CMS record plus an independent scoring ledger. In production the stored classification and displayed revision would be joined before the auction.
+## Limits and calibration
 
-### Calibration before production
-
-This small dictionary cannot reliably handle multilingual text, sarcasm, negation, breaking news or all unsafe content. Obtain a permitted labelled set across publishers, devices, topics and languages. Keep story revisions from the same article in one data split and reserve future fixtures for testing. Have independent editors label suitability and the exact claim visible beside the slot. Resolve disagreements before evaluating.
-
-Measure per-topic precision and recall, incorrect exclusions, abstention rate, eligible reach and buyer-specific suitability errors. Compare the current system, curated rules and any candidate model on the same held-out stories. Adjust thresholds by the cost of false inclusion versus lost reach. Use the publisher taxonomy or a validated contextual service where available. A model can propose topic candidates off the serving path. Only approved evidence can certify a live fact.
+A dictionary cannot reliably interpret multilingual stories, oblique references, sarcasm or every safety incident. The model can miss in-scope titles. Unsupported inputs must not become targeted through a default price. Use licensed, independently labelled content, hold out complete publishers and story families, and report precision, recall, reach and false exclusions by category. Require stronger evidence where false positives are costly. Collect human disagreement and calibrate a future model offline. Any such model proposes labels. Approval and factual verification stay separate.

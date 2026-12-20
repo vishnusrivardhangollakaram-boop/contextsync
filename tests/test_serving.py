@@ -193,6 +193,16 @@ class EvaluationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Pilot(upgrades=1000, lost=1)
 
+    def test_excerpt_check(self):
+        rows = assess()
+        pair = metrics(rows, "With excerpt")
+        self.assertEqual(
+            (pair["correct"], pair["misses"], pair["wrong"], pair["oos"]), (13, 2, 0, 3)
+        )
+        self.assertEqual(
+            [r["ID"] for r in rows if r["Expected"] != r["With excerpt"]], [9, 13]
+        )
+
     def test_published_numbers(self):
         rows = assess()
         self.assertEqual(len(rows), 18)

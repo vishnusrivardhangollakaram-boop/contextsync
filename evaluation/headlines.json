@@ -4,125 +4,243 @@
     "expected": "Mobile",
     "headline": "Xiaomi 15 Ultra review: ugly phone, beautiful camera",
     "source": "https://www.theverge.com/phone-review/621670/xiaomi-15-ultra-review-camera-periscope-price-specs-price",
-    "query": "site:theverge.com 2025 smartphone reviews flagship cameras"
+    "query": "site:theverge.com 2025 smartphone reviews flagship cameras",
+    "extra_terms": [
+      "holiday",
+      "phones",
+      "smartphone",
+      "vivo"
+    ],
+    "extra_phrases": []
   },
   {
     "id": 2,
     "expected": "Mobile",
     "headline": "The best Android phones 2026: top Google-powered phones",
     "source": "https://www.techradar.com/best/best-android-phones?post_id=noID",
-    "query": "site:techradar.com phones 2025 reviews battery"
+    "query": "site:techradar.com phones 2025 reviews battery",
+    "extra_terms": [
+      "battery",
+      "camera",
+      "charging",
+      "oneplus",
+      "phone",
+      "screen",
+      "zoom"
+    ],
+    "extra_phrases": [
+      "android phone",
+      "battery life"
+    ]
   },
   {
     "id": 3,
     "expected": "Mobile",
     "headline": "Apple iPhone 17 review: Better upgrades than the Pros",
     "source": "https://www.tomsguide.com/phones/iphones/apple-iphone-17-review",
-    "query": "site:tomsguide.com phone 2025 review"
+    "query": "site:tomsguide.com phone 2025 review",
+    "extra_terms": [
+      "camera",
+      "charging",
+      "phone",
+      "screen"
+    ],
+    "extra_phrases": []
   },
   {
     "id": 4,
     "expected": "Cooking",
     "headline": "Indian Breakfast Recipes & Ideas",
     "source": "https://www.indianhealthyrecipes.com/recipes/indian-breakfast/",
-    "query": "site:indianhealthyrecipes.com breakfast recipe"
+    "query": "site:indianhealthyrecipes.com breakfast recipe",
+    "extra_terms": [
+      "batter",
+      "dal",
+      "dosa",
+      "masala",
+      "omelette",
+      "weekend"
+    ],
+    "extra_phrases": []
   },
   {
     "id": 5,
     "expected": "Cooking",
     "headline": "14 Easy Weeknight Recipes That Are Always a Hit",
     "source": "https://www.seriouseats.com/easy-weeknight-dinners-fall-11793221",
-    "query": "site:seriouseats.com 2025 easy weeknight recipe"
+    "query": "site:seriouseats.com 2025 easy weeknight recipe",
+    "extra_terms": [
+      "onions",
+      "over",
+      "recipe",
+      "rice",
+      "salad",
+      "salt"
+    ],
+    "extra_phrases": []
   },
   {
     "id": 6,
     "expected": "Cooking",
     "headline": "Easy desserts",
     "source": "https://www.bbcgoodfood.com/recipes/collection/dessert-recipes",
-    "query": "site:bbcgoodfood.com recipes dessert"
+    "query": "site:bbcgoodfood.com recipes dessert",
+    "extra_terms": [
+      "bake",
+      "cake",
+      "chocolate",
+      "recipes"
+    ],
+    "extra_phrases": []
   },
   {
     "id": 7,
     "expected": "Travel",
     "headline": "These are India’s favourite hotels, airlines, destinations of the year",
     "source": "https://www.cntraveller.in/story/readers-travel-awards-2025/",
-    "query": "site:cntraveller.in udaipur weekend travel 2025"
+    "query": "site:cntraveller.in udaipur weekend travel 2025",
+    "extra_terms": [
+      "destination",
+      "travel",
+      "udaipur"
+    ],
+    "extra_phrases": []
   },
   {
     "id": 8,
     "expected": "Travel",
     "headline": "This Island Is One of the Best Places to Celebrate Christmas in the South—With Palm Trees, Beaches, and Holiday Festivities",
     "source": "https://www.travelandleisure.com/tybee-island-christmas-holiday-season-11839649",
-    "query": "site:travelandleisure.com 2025 holiday trip beaches"
+    "query": "site:travelandleisure.com 2025 holiday trip beaches",
+    "extra_terms": [
+      "beach",
+      "over"
+    ],
+    "extra_phrases": []
   },
   {
     "id": 9,
     "expected": "Travel",
     "headline": "Guide to Italy",
     "source": "https://www.lonelyplanet.com/articles/first-time-guide-to-italy",
-    "query": "site:lonelyplanet.com best things to do italy 2025 guide"
+    "query": "site:lonelyplanet.com best things to do italy 2025 guide",
+    "extra_terms": [
+      "trip",
+      "visit"
+    ],
+    "extra_phrases": []
   },
   {
     "id": 10,
     "expected": "Fitness",
     "headline": "Quick-hit Workout: Resistance Bands",
     "source": "https://www.acefitness.org/resources/pros/expert-articles/8789/quick-hit-workout-resistance-bands/",
-    "query": "site:acefitness.org 2024 exercise home blog"
+    "query": "site:acefitness.org 2024 exercise home blog",
+    "extra_terms": [
+      "exercise",
+      "exercises",
+      "fitness",
+      "gym",
+      "workouts"
+    ],
+    "extra_phrases": [
+      "body weight"
+    ]
   },
   {
     "id": 11,
     "expected": "Fitness",
     "headline": "Strength Training at Home: Workouts With and Without Equipment",
     "source": "https://www.healthline.com/health/exercise-fitness/strength-training-at-home",
-    "query": "site:healthline.com fitness running workouts strength training"
+    "query": "site:healthline.com fitness running workouts strength training",
+    "extra_terms": [
+      "dumbbells",
+      "fitness",
+      "workout"
+    ],
+    "extra_phrases": [
+      "body weight",
+      "weight training"
+    ]
   },
   {
     "id": 12,
     "expected": "Fitness",
     "headline": "What is Steady-State Cardio?",
     "source": "https://blog.nasm.org/what-is-steady-state-cardio?hs_amp=true",
-    "query": "site:blog.nasm.org exercise bodyweight training tips"
+    "query": "site:blog.nasm.org exercise bodyweight training tips",
+    "extra_terms": [
+      "exercise"
+    ],
+    "extra_phrases": []
   },
   {
     "id": 13,
     "expected": "Cricket",
     "headline": "Australia V India In 2024/25: ‘Better Prepared, Better Selected, Better Coached And Better Led’ Hosts Regain Border-Gavaskar-Trophy",
     "source": "https://www.wisden.com/series/australia-vs-india-m-202425/wisden-cricketers-almanack/australia-v-india-in-202425-almanack-report",
-    "query": "site:wisden.com India match cricket 2025 test"
+    "query": "site:wisden.com India match cricket 2025 test",
+    "extra_terms": [
+      "test"
+    ],
+    "extra_phrases": []
   },
   {
     "id": 14,
     "expected": "Cricket",
     "headline": "India clinch historic first ICC Women’s Cricket World Cup title",
     "source": "https://www.icc-cricket.com/news/india-clinch-historic-first-icc-women-s-cricket-world-cup-title",
-    "query": "site:icc-cricket.com news 2025 India wins"
+    "query": "site:icc-cricket.com news 2025 India wins",
+    "extra_terms": [
+      "ball",
+      "over"
+    ],
+    "extra_phrases": []
   },
   {
     "id": 15,
     "expected": "Cricket",
     "headline": "Updated WTC Points Table after England beat South Africa in 1st Test: How the result keeps India alive",
     "source": "https://indianexpress.com/article/sports/cricket/wtc-points-table-eng-beat-sa-1st-test-india-qualification-chances-11014041/",
-    "query": "site:indianexpress.com 2025 cricket India england news sports test"
+    "query": "site:indianexpress.com 2025 cricket India england news sports test",
+    "extra_terms": [
+      "ball",
+      "runs",
+      "tourists"
+    ],
+    "extra_phrases": [
+      "world test championship"
+    ]
   },
   {
     "id": 16,
     "expected": "Unclear",
     "headline": "NASA’s SPHEREx Observatory Completes First Cosmic Map Like No Other",
     "source": "https://www.jpl.nasa.gov/news/nasas-spherex-observatory-completes-first-cosmic-map-like-no-other/",
-    "query": "site:nasa.gov 2025 space telescope news"
+    "query": "site:nasa.gov 2025 space telescope news",
+    "extra_terms": [],
+    "extra_phrases": []
   },
   {
     "id": 17,
     "expected": "Unclear",
     "headline": "Need a last-minute Christmas present? The best books to give every type of reader",
     "source": "https://www.theguardian.com/books/2026/dec/20/need-a-last-minute-christmas-present-the-best-books-to-give-every-type-of-reader",
-    "query": "site:theguardian.com books 2025 novel review"
+    "query": "site:theguardian.com books 2025 novel review",
+    "extra_terms": [],
+    "extra_phrases": []
   },
   {
     "id": 18,
     "expected": "Unclear",
     "headline": "Wifredo Lam: When I Don’t Sleep, I Dream",
     "source": "https://www.moma.org/calendar/exhibitions/5788",
-    "query": "site:moma.org exhibitions 2025 artist painting"
+    "query": "site:moma.org exhibitions 2025 artist painting",
+    "extra_terms": [
+      "century",
+      "oil",
+      "political"
+    ],
+    "extra_phrases": []
   }
 ]
