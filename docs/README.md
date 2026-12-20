@@ -1,10 +1,33 @@
-# ContextSync product documentation
+# ContextSync
 
-**Recommendation.** Run a limited trial with a sports publisher that controls a live score summary and an adjacent display slot. Ask one buyer to quote a separate price for an approved century message. Keep existing general campaigns in the auction when the claim lacks evidence.
+**Adding contextual targeting to an existing ad server**
+
+[Open the working prototype](https://contextsync-cricket.streamlit.app/) · [Read the seven-page case](ContextSync.pdf) · [Browse the source](../README.md)
+
+A phone campaign should not win an apple pie recipe just because its bid is high. A cricket campaign can fit the subject yet reveal a century before the reader sees it. The same eligibility check handles both questions. First, is this topic suitable? Then, if the message makes a specific claim, does the displayed revision support it right now?
+
+## Review guide
+
+| What to examine | Where to look |
+|---|---|
+| Product decision, users, MVP and alternatives | [Product requirements](product.md) |
+| Topic extraction, relevance, price floors and fallback | [Page targeting logic](targeting.md) |
+| Integration flow, pipeline, example contracts and failure recovery | [Engineering design](integration.md) |
+| Competing products and evidence by slide | [Research and sources](evidence.md) |
+| Replay arithmetic, buyer economics and experiment design | [Business case](business-case.md) |
+| Reproducible decisions and tests | [Sample traces](../examples/) and [test suite](../tests/) |
+
+**Recommendation.** Reuse the server’s contextual data where it exists. Test the additional claim check on one live summary slot. Fund a broader release only if actual campaign inventory clears the price and cost threshold.
+
+## Start with a normal page
+
+In **Page targeting**, change the sample from a phone review to an apple pie recipe. The ₹165 mobile bid becomes ineligible. The ₹140 cooking ad can now compete with the ₹90 broad campaign. Change the publisher status to Unknown to block paid demand. The app uses a small transparent dictionary to make every decision inspectable.
+
+The live blog is the harder case. An ordinary cricket ad needs a cricket topic. A claim about a specific century also needs the correct current event.
 
 ## Who needs this?
 
-A publisher’s ad operations manager wants to sell a short-lived sponsorship without manually reconciling every tab with the score feed. A sponsor wants proof that the qualifying event was on the page. A reader wants to follow a match without an advertisement getting ahead of the story.
+A publisher’s ad operations manager wants to sell a short-lived sponsorship without manually reconciling every tab with the score feed. A sponsor wants evidence that the qualifying event appeared beside its ad. A reader wants to follow a match without an advertisement getting ahead of the story.
 
 The untested assumptions are the frequency of conflicting displays, willingness to pay, access to rendered revisions and cost of integration. An interested sponsor and an editorial feed are both necessary. The first commercial decision is whether to fund a pilot.
 

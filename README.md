@@ -4,7 +4,7 @@
 
 ContextSync adds a contextual eligibility check to a simulated display ad server. It extracts topic signals from an article, applies publisher and campaign constraints, then passes eligible ads to the existing allocation step. For time-sensitive claims it also checks the exact block the page displays against an independent source. A cricket live blog demonstrates corrections, delays and conflicting versions.
 
-[Live Streamlit demo](https://contextsync-cricket.streamlit.app/) · [Product documentation](docs/README.md) · [Sample decision](examples/current.json) · [Replay data](examples/replay.csv)
+[Live Streamlit demo](https://contextsync-cricket.streamlit.app/) · [Seven-page case PDF](docs/ContextSync.pdf) · [Product documentation](docs/README.md) · [Sample decision](examples/current.json) · [Replay data](examples/replay.csv)
 
 ## Try the two-minute demo
 
