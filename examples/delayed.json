@@ -1,0 +1,70 @@
+{
+  "policy": "1.0",
+  "rule": "ContextSync",
+  "request": {
+    "publisher": "matchdesk",
+    "story": "live-M17",
+    "slot": "summary-1",
+    "revision": "r41"
+  },
+  "resolved_block": {
+    "revision": "r41",
+    "disclosed": null,
+    "topic": "cricket",
+    "match": "M17",
+    "approved": true,
+    "hold": false,
+    "story": "live-M17",
+    "slot": "summary-1"
+  },
+  "scorer": {
+    "sequence": 42,
+    "current": {
+      "event": "E42",
+      "match": "M17",
+      "player": "Asha",
+      "kind": "century"
+    },
+    "revoked": [],
+    "heartbeat_age_s": 2,
+    "event_age_s": 3
+  },
+  "campaign": {
+    "century_cpm": 180,
+    "fallback": true,
+    "max_heartbeat_s": 15,
+    "window_s": 120,
+    "player": "Asha",
+    "match": "M17"
+  },
+  "render_guard": {
+    "changed": false,
+    "hold": false,
+    "withdrawn": false
+  },
+  "response": {
+    "winner": "Cricket",
+    "cpm": 105,
+    "bids": [
+      {
+        "creative": "Century",
+        "cpm": 180,
+        "reason": "MISSING_DISCLOSURE"
+      },
+      {
+        "creative": "Cricket",
+        "cpm": 105,
+        "reason": "ELIGIBLE"
+      },
+      {
+        "creative": "Stationery",
+        "cpm": 90,
+        "reason": "ELIGIBLE"
+      }
+    ],
+    "reason": "MISSING_DISCLOSURE",
+    "conflict": false,
+    "unverified": false,
+    "retry": false
+  }
+}

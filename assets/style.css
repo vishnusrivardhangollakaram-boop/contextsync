@@ -1,0 +1,51 @@
+:root {--ink:#11253f;--muted:#455b6b;--green:#00664f;--lime:#cbfa6a;--line:#d8e3df}
+.stMainBlockContainer{max-width:1250px;padding-top:3.9rem;padding-bottom:2rem}
+.stApp .stTabs [data-baseweb=tab] p{font-size:1.02rem;font-weight:600}
+.cs,.cs * {box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+.cs{color:var(--ink);font-size:1rem;line-height:1.42}
+.cs a{color:inherit!important}
+.cs .nav,.cs .between,.cs .headline,.cs .reason{display:flex;gap:14px;align-items:center}
+.cs .nav,.cs .between{justify-content:space-between}
+.cs .nav{background:var(--ink);padding:13px 22px;border-radius:14px;color:white;flex-wrap:wrap}
+.cs .brand{font-weight:750;letter-spacing:-.05em;font-size:1.55rem}
+.cs .brand i{font-style:normal;color:var(--lime)}
+.cs .site-links{display:flex;gap:20px;align-items:center;font-size:.91rem}
+.cs .k{font-size:.78rem;letter-spacing:.085em;font-weight:700;color:var(--green);text-transform:uppercase}
+.cs .main-h{font-size:clamp(1.7rem,3.8vw,2.55rem);font-weight:750;letter-spacing:-.046em;line-height:1.1;margin:4px 0 6px}
+.cs .body{color:var(--muted)}
+.cs .feed{background:#e4f2ec;padding:13px 17px;border-radius:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.cs .feed b{color:var(--green)}
+.cs .meta{font-size:.89rem;color:var(--muted)}
+.cs .paper{border:1px solid var(--line);border-radius:15px;background:white;overflow:hidden}
+.cs .bar{border-bottom:1px solid var(--line);padding:10px 17px;background:#fdfefd;font-size:.9rem}
+.cs .inside{padding:17px 19px}
+.cs .headline{gap:17px;margin-bottom:16px;min-height:82px}
+.cs .score{padding:0 17px 0 0;text-align:center;border-right:1px solid var(--line)}
+.cs .runs{font-size:3.15rem;letter-spacing:-.07em;line-height:1.01;font-weight:750}
+.cs .article{font:700 1.48rem/1.08 Georgia,serif;letter-spacing:-.028em}
+.cs .copy{font:1.03rem/1.25 Georgia,serif;color:#415065;margin-top:6px}
+.cs .ad{isolation:isolate;position:relative;display:flex;justify-content:center;flex-direction:column;background:#075343;color:white;border-radius:9px;min-height:138px;overflow:hidden;padding:15px 20px}
+.cs .ad .k{color:#effde7;font-size:.76rem;letter-spacing:.14em}
+.cs .ad b{font-size:clamp(1.32rem,2.2vw,1.95rem);line-height:1.04;margin-top:10px;letter-spacing:-.04em}
+.cs .ad b span{color:var(--lime)}
+.cs .Cricket::after{content:'';width:110px;height:110px;background:linear-gradient(var(--lime) 43%,#005844 43% 45%,var(--lime) 45% 47%,#005844 47% 49%,var(--lime) 49% 51%,#005844 51% 53%,var(--lime) 53% 55%,#005844 55% 57%,var(--lime) 57%);border-radius:50%;position:absolute;right:7%;transform:rotate(-37deg);z-index:-1}
+.cs .Stationery{background:#523376}
+.cs .House{background:#e7edec;color:var(--ink)}.cs .House .k{color:var(--green)}
+.cs .reason{justify-content:space-between;margin:17px 0 5px;color:var(--green);font-weight:700}
+.cs .reason.alert{color:#99401c}
+.cs .rationale{min-height:2.9em;color:var(--muted);font-size:.96rem}
+.cs .result{color:white;background:var(--ink);border-radius:15px;padding:27px}
+.cs .result .big{font-size:3.5rem;font-weight:700;color:var(--lime);letter-spacing:-.07em;line-height:1.2;margin:10px 0}
+.cs .result .loss{color:#ffb89c}
+.cs .result .between{font-size:.98rem;padding:9px 0;border-bottom:1px solid #ffffff38}
+.cs .result .summary{margin-top:19px;line-height:1.55}
+.cs .result .k{color:#bde4d8}
+.cs .audit{overflow-x:auto;margin:8px 0 16px}
+.cs table{background:#fff;border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cs tr td,.cs tr th{border:0;border-bottom:1px solid var(--line);text-align:right;padding:13px 14px}
+.cs tr th{font-size:.9rem;color:var(--muted);background:#eef3f1}
+.cs tr td:first-child,.cs tr th:first-child{text-align:left;font-weight:650}
+.cs tr:last-child{color:var(--green);background:#e1f4ea;font-weight:650}
+@media(max-width:1020px){.cs .Cricket::after{width:80px;height:80px;right:4%}.cs .inside{padding:13px}.cs .ad{padding:13px}.cs .runs{font-size:2.4rem}.cs .article{font-size:1.28rem}}
+@media(max-width:860px){.cs .ad b{font-size:1.15rem}.cs .Cricket::after{width:64px;height:64px}.cs .nav{gap:4px}.cs .score{padding-right:10px}.cs .headline{gap:11px}.cs .ad{min-height:115px}.cs .meta{font-size:.84rem}.cs .bar{padding:10px 12px}}
+@media(max-width:630px){.cs .rationale{min-height:unset}.cs .site-links{gap:13px;font-size:.85rem}.cs .nav{padding:11px 14px}.cs .ad b{font-size:clamp(1.02rem,5vw,1.42rem)}.cs .result{padding:18px}.cs .result .big{font-size:2.85rem}}

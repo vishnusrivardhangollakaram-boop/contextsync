@@ -1,0 +1,65 @@
+State,Reader,Rule,Revision,Page event,Feed event,Winner,CPM,Conflict,Unverified,Reason
+Before,A,Category,r41,-,-,Cricket,105,0,0,CATEGORY_ONLY
+Before,B,Category,r41,-,-,Cricket,105,0,0,CATEGORY_ONLY
+Split view,A,Category,r41,-,E42,Cricket,105,0,0,CATEGORY_ONLY
+Split view,B,Category,r42,E42,E42,Cricket,105,0,0,CATEGORY_ONLY
+Caught up,A,Category,r42,E42,E42,Cricket,105,0,0,CATEGORY_ONLY
+Caught up,B,Category,r42,E42,E42,Cricket,105,0,0,CATEGORY_ONLY
+Correction,A,Category,r43,-,-,Cricket,105,0,0,CATEGORY_ONLY
+Correction,B,Category,r42,E42,-,Cricket,105,0,0,CATEGORY_ONLY
+Late replay,A,Category,r43,-,-,Cricket,105,0,0,CATEGORY_ONLY
+Late replay,B,Category,r42,E42,-,Cricket,105,0,0,CATEGORY_ONLY
+New century,A,Category,r42,E42,E57,Cricket,105,0,0,CATEGORY_ONLY
+New century,B,Category,r57,E57,E57,Cricket,105,0,0,CATEGORY_ONLY
+Feed delay,A,Category,r57,E57,E57,Cricket,105,0,0,CATEGORY_ONLY
+Feed delay,B,Category,r57,E57,E57,Cricket,105,0,0,CATEGORY_ONLY
+Injury,A,Category,r59,E57,E57,House,0,0,0,EDITORIAL_HOLD
+Injury,B,Category,r59,E57,E57,House,0,0,0,EDITORIAL_HOLD
+Before,A,Page tag,r41,-,-,Cricket,105,0,0,MISSING_DISCLOSURE
+Before,B,Page tag,r41,-,-,Cricket,105,0,0,MISSING_DISCLOSURE
+Split view,A,Page tag,r41,-,E42,Cricket,105,0,0,MISSING_DISCLOSURE
+Split view,B,Page tag,r42,E42,E42,Century,180,0,0,MATCH
+Caught up,A,Page tag,r42,E42,E42,Century,180,0,0,MATCH
+Caught up,B,Page tag,r42,E42,E42,Century,180,0,0,MATCH
+Correction,A,Page tag,r43,-,-,Cricket,105,0,0,MISSING_DISCLOSURE
+Correction,B,Page tag,r42,E42,-,Century,180,1,0,CONFLICT
+Late replay,A,Page tag,r43,-,-,Cricket,105,0,0,MISSING_DISCLOSURE
+Late replay,B,Page tag,r42,E42,-,Century,180,1,0,CONFLICT
+New century,A,Page tag,r42,E42,E57,Century,180,1,0,CONFLICT
+New century,B,Page tag,r57,E57,E57,Century,180,0,0,MATCH
+Feed delay,A,Page tag,r57,E57,E57,Century,180,0,1,UNVERIFIED
+Feed delay,B,Page tag,r57,E57,E57,Century,180,0,1,UNVERIFIED
+Injury,A,Page tag,r59,E57,E57,House,0,0,0,EDITORIAL_HOLD
+Injury,B,Page tag,r59,E57,E57,House,0,0,0,EDITORIAL_HOLD
+Before,A,Feed only,r41,-,-,Cricket,105,0,0,NO_CONFIRMATION
+Before,B,Feed only,r41,-,-,Cricket,105,0,0,NO_CONFIRMATION
+Split view,A,Feed only,r41,-,E42,Century,180,1,0,CONFLICT
+Split view,B,Feed only,r42,E42,E42,Century,180,0,0,MATCH
+Caught up,A,Feed only,r42,E42,E42,Century,180,0,0,MATCH
+Caught up,B,Feed only,r42,E42,E42,Century,180,0,0,MATCH
+Correction,A,Feed only,r43,-,-,Cricket,105,0,0,NO_CONFIRMATION
+Correction,B,Feed only,r42,E42,-,Cricket,105,0,0,NO_CONFIRMATION
+Late replay,A,Feed only,r43,-,-,Cricket,105,0,0,NO_CONFIRMATION
+Late replay,B,Feed only,r42,E42,-,Cricket,105,0,0,NO_CONFIRMATION
+New century,A,Feed only,r42,E42,E57,Century,180,1,0,CONFLICT
+New century,B,Feed only,r57,E57,E57,Century,180,0,0,MATCH
+Feed delay,A,Feed only,r57,E57,E57,Cricket,105,0,0,STALE_FEED
+Feed delay,B,Feed only,r57,E57,E57,Cricket,105,0,0,STALE_FEED
+Injury,A,Feed only,r59,E57,E57,House,0,0,0,EDITORIAL_HOLD
+Injury,B,Feed only,r59,E57,E57,House,0,0,0,EDITORIAL_HOLD
+Before,A,ContextSync,r41,-,-,Cricket,105,0,0,NO_CONFIRMATION
+Before,B,ContextSync,r41,-,-,Cricket,105,0,0,NO_CONFIRMATION
+Split view,A,ContextSync,r41,-,E42,Cricket,105,0,0,MISSING_DISCLOSURE
+Split view,B,ContextSync,r42,E42,E42,Century,180,0,0,MATCH
+Caught up,A,ContextSync,r42,E42,E42,Century,180,0,0,MATCH
+Caught up,B,ContextSync,r42,E42,E42,Century,180,0,0,MATCH
+Correction,A,ContextSync,r43,-,-,Cricket,105,0,0,NO_CONFIRMATION
+Correction,B,ContextSync,r42,E42,-,Cricket,105,0,0,REVOKED
+Late replay,A,ContextSync,r43,-,-,Cricket,105,0,0,NO_CONFIRMATION
+Late replay,B,ContextSync,r42,E42,-,Cricket,105,0,0,REVOKED
+New century,A,ContextSync,r42,E42,E57,Cricket,105,0,0,REVOKED
+New century,B,ContextSync,r57,E57,E57,Century,180,0,0,MATCH
+Feed delay,A,ContextSync,r57,E57,E57,Cricket,105,0,0,STALE_FEED
+Feed delay,B,ContextSync,r57,E57,E57,Cricket,105,0,0,STALE_FEED
+Injury,A,ContextSync,r59,E57,E57,House,0,0,0,EDITORIAL_HOLD
+Injury,B,ContextSync,r59,E57,E57,House,0,0,0,EDITORIAL_HOLD
